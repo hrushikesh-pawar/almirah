@@ -8,7 +8,8 @@
     <a class="btn btn-primary" href="{% url 'login' %}">Open my wardrobe</a>
   {% else %}
     <div class="btn-row" style="justify-content:center">
-      <a class="btn btn-primary" href="{% url 'login' %}">Log in</a>
+      <a class="btn btn-primary" href="{% url 'signup' %}">Create my wardrobe</a>
+      <a class="btn" href="{% url 'login' %}">Log in</a>
     </div>
   {% endif %}
 </section>
