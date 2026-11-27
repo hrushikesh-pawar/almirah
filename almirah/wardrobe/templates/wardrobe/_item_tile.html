@@ -2,5 +2,5 @@
 {% if item.photo %}
   <img class="tile-img" src="{{ item.photo.url }}" alt="{{ item.name }}" loading="lazy" width="300" height="300">
 {% else %}
-  <div class="swatch" style="background: {{ item.swatch }}" aria-hidden="true">{{ item.initials }}</div>
+  <div class="swatch{% if item.swatch_is_light %} light{% endif %}" style="background: {{ item.swatch }}" aria-hidden="true">{{ item.initials }}</div>
 {% endif %}

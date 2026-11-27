@@ -59,6 +59,10 @@ COLOUR_HEX = {
 }
 
 
+# Light swatches need dark initials to stay readable.
+LIGHT_COLOURS = {Colour.WHITE, Colour.CREAM, Colour.BEIGE, Colour.SKY, Colour.YELLOW, Colour.PINK}
+
+
 class Pattern(models.TextChoices):
     SOLID = "solid", "Solid"
     STRIPED = "striped", "Striped"
@@ -168,6 +172,10 @@ class Item(models.Model):
     @property
     def swatch(self) -> str:
         return COLOUR_HEX.get(self.colour, "#999")
+
+    @property
+    def swatch_is_light(self) -> bool:
+        return self.colour in LIGHT_COLOURS
 
     @property
     def initials(self) -> str:

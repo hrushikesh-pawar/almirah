@@ -24,7 +24,7 @@
         <div class="tiles">
           {% for item in items %}
             <label class="tile">
-              <input type="checkbox" name="items" value="{{ item.pk }}" {% if item.is_selected %}checked{% endif %}>
+              <input type="checkbox" name="items" value="{{ item.pk }}" aria-label="{{ item.name }}" {% if item.is_selected %}checked{% endif %}>
               {% include "wardrobe/_item_tile.html" %}
               <span class="tick" aria-hidden="true">✓</span>
               <div class="tile-body">
