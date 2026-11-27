@@ -1,0 +1,46 @@
+# Environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+*.pem
+credentials*.json
+secrets*.json
+
+# Python caches and builds
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tools
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data, models, logs (commit only small samples, e.g. data/sample/)
+data/raw/
+data/processed/
+models/
+logs/
+*.log
+
+# OS and editors
+Thumbs.db
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/

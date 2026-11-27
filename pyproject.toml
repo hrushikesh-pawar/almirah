@@ -1,0 +1,19 @@
+[project]
+name = "almirah"
+version = "0.0.1"
+description = "A digital wardrobe and daily outfit log"
+requires-python = ">=3.13"
+license = "MIT"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "almirah.settings"
+testpaths = ["tests"]
+addopts = "-q"
