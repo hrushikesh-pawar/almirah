@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Delete outfit log{% endblock %}
+{% block content %}
+<div class="card auth-card stack">
+  <h1>Delete this outfit log?</h1>
+  <p>{{ log.date|date:"l, j F Y" }} · {{ log.get_occasion_display }}. Your clothes stay in your closet; only this log is removed.</p>
+  <form method="post" class="btn-row">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Delete log</button>
+    <a class="btn" href="{% url 'wardrobe:history' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

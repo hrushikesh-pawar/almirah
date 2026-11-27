@@ -5,7 +5,7 @@
   <h1>Your wardrobe, in your pocket.</h1>
   <p>Photograph your clothes once. Log what you wear in under a minute a day. See what you actually wear — and what you never do.</p>
   {% if user.is_authenticated %}
-    <a class="btn btn-primary" href="{% url 'wardrobe:closet' %}">Open my wardrobe</a>
+    <a class="btn btn-primary" href="{% url 'wardrobe:today' %}">Open my wardrobe</a>
   {% else %}
     <div class="btn-row" style="justify-content:center">
       <a class="btn btn-primary" href="{% url 'signup' %}">Create my wardrobe</a>

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{% if log %}Edit outfit{% else %}Log outfit{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{% if log %}Edit outfit{% else %}What did you wear?{% endif %}</h1>
+</div>
+
+{% if not groups %}
+  <div class="card empty-state">
+    <p>Your closet is empty, so there's nothing to pick yet.</p>
+    <a class="btn btn-primary" href="{% url 'wardrobe:item_create' %}">Add an item</a>
+  </div>
+{% else %}
+<form method="post" class="form" novalidate data-log-form>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+
+  <fieldset class="picker">
+    <legend class="sr-only">Items worn</legend>
+    {{ form.items.errors }}
+    {% for label, items in groups %}
+      <div class="picker-group">
+        <h3>{{ label }}</h3>
+        <div class="tiles">
+          {% for item in items %}
+            <label class="tile">
+              <input type="checkbox" name="items" value="{{ item.pk }}" {% if item.is_selected %}checked{% endif %}>
+              {% include "wardrobe/_item_tile.html" %}
+              <span class="tick" aria-hidden="true">✓</span>
+              <div class="tile-body">
+                <div class="tile-name">{{ item.name }}</div>
+                <div class="tile-meta">{% if item.last_worn %}Worn {{ item.last_worn|date:"j M" }}{% else %}Not worn yet{% endif %}</div>
+              </div>
+            </label>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </fieldset>
+
+  <div class="card stack">
+    <fieldset class="field">
+      <legend>Occasion</legend>
+      <div class="chips">{% for radio in form.occasion %}<label>{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}</div>
+      {{ form.occasion.errors }}
+    </fieldset>
+    <fieldset class="field">
+      <legend>Weather</legend>
+      <div class="chips">{% for radio in form.weather %}<label>{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}</div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>{{ form.rating.label }}</legend>
+      <div class="chips">{% for radio in form.rating %}<label>{{ radio.tag }}<span>{{ radio.choice_label }}</span></label>{% endfor %}</div>
+    </fieldset>
+    <div class="form-grid">
+      {% include "_field.html" with field=form.date %}
+      {% include "_field.html" with field=form.notes %}
+    </div>
+  </div>
+
+  <div class="sticky-submit">
+    <span class="small"><strong data-selected-count>{{ selected_count }}</strong> selected</span>
+    <div class="btn-row">
+      {% if log %}<a class="btn" href="{% url 'wardrobe:history' %}">Cancel</a>{% endif %}
+      <button class="btn btn-primary" type="submit">{% if log %}Save{% else %}Log outfit{% endif %}</button>
+    </div>
+  </div>
+</form>
+{% endif %}
+{% endblock %}

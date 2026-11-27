@@ -1,7 +1,8 @@
 from django.conf import settings
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.urls import reverse
+from django.utils import timezone
 
 
 class Category(models.TextChoices):
@@ -87,6 +88,27 @@ class Formality(models.TextChoices):
     SPORTS = "sports", "Sports"
 
 
+class Occasion(models.TextChoices):
+    COLLEGE = "college", "College"
+    WORK = "work", "Work / office"
+    HOME = "home", "Home"
+    GYM = "gym", "Gym / sport"
+    OUTING = "outing", "Outing"
+    TRAVEL = "travel", "Travel"
+    FESTIVAL = "festival", "Festival / puja"
+    WEDDING = "wedding", "Wedding / function"
+    INTERVIEW = "interview", "Interview"
+    OTHER = "other", "Other"
+
+
+class Weather(models.TextChoices):
+    HOT = "hot", "Hot"
+    PLEASANT = "pleasant", "Pleasant"
+    HUMID = "humid", "Humid"
+    RAINY = "rainy", "Rainy"
+    COLD = "cold", "Cold"
+
+
 class OwnedQuerySet(models.QuerySet):
     def for_user(self, user):
         """The only way views should fetch rows: always scoped to one owner."""
@@ -159,3 +181,34 @@ class Item(models.Model):
             ("Winter", self.suits_winter),
         ]
         return [name for name, on in flags if on]
+
+
+class OutfitLog(models.Model):
+    """One outfit worn. Several per day are allowed (college, then gym)."""
+
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="outfit_logs"
+    )
+    date = models.DateField(default=timezone.localdate)
+    items = models.ManyToManyField(Item, related_name="outfits")
+    occasion = models.CharField(max_length=10, choices=Occasion.choices, default=Occasion.COLLEGE)
+    weather = models.CharField(max_length=10, choices=Weather.choices, blank=True)
+    temperature_c = models.FloatField(null=True, blank=True)
+    rating = models.PositiveSmallIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1), MaxValueValidator(5)]
+    )
+    notes = models.TextField(max_length=500, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    objects = OwnedQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["-date", "-created_at"]
+        indexes = [models.Index(fields=["owner", "date"])]
+
+    def __str__(self):
+        return f"{self.date:%d %b %Y} · {self.get_occasion_display()}"
+
+    @property
+    def stars(self) -> str:
+        return "★" * (self.rating or 0)

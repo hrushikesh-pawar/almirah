@@ -12,3 +12,12 @@ document.addEventListener("change", (event) => {
   preview.alt = "Preview of the new photo";
   preview.hidden = false;
 });
+
+// Live "N selected" counter on the outfit log form.
+document.querySelectorAll("[data-log-form]").forEach((form) => {
+  const counter = form.querySelector("[data-selected-count]");
+  if (!counter) return;
+  form.addEventListener("change", () => {
+    counter.textContent = form.querySelectorAll('input[name="items"]:checked').length;
+  });
+});

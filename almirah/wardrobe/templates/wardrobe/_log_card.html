@@ -1,0 +1,21 @@
+<article class="card log-card">
+  <div class="log-head">
+    <span class="log-date">{{ log.date|date:"D, j M" }}</span>
+    <div class="badges">
+      <span class="badge">{{ log.get_occasion_display }}</span>
+      {% if log.weather %}<span class="badge">{{ log.get_weather_display }}</span>{% endif %}
+      {% if log.rating %}<span class="stars" aria-label="Rated {{ log.rating }} out of 5">{{ log.stars }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="thumbs">
+    {% for item in log.items.all %}
+      <a class="thumb" href="{{ item.get_absolute_url }}" title="{{ item.name }}">{% include "wardrobe/_item_tile.html" %}</a>
+    {% endfor %}
+  </div>
+  <div class="small muted">{% for item in log.items.all %}{{ item.name }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>
+  {% if log.notes %}<p class="small" style="margin:0">{{ log.notes }}</p>{% endif %}
+  <div class="btn-row small">
+    <a href="{% url 'wardrobe:log_edit' log.pk %}">Edit</a>
+    <a href="{% url 'wardrobe:log_delete' log.pk %}" style="color:var(--danger)">Delete</a>
+  </div>
+</article>

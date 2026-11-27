@@ -13,7 +13,10 @@
         {% if item.retired %}<span class="badge">Retired</span>{% endif %}
       </div>
     </div>
-    {% block wear_stats %}{% endblock %}
+    <div class="stat-row">
+      <div class="card stat"><strong>{{ times_worn }}</strong><span class="small muted">time{{ times_worn|pluralize }} worn</span></div>
+      <div class="card stat"><strong>{% if last_worn %}{{ last_worn|date:"j M" }}{% else %}—{% endif %}</strong><span class="small muted">last worn</span></div>
+    </div>
     <dl class="facts card">
       <dt>Colour</dt><dd>{{ item.get_colour_display }} · {{ item.get_pattern_display }}</dd>
       {% if item.fabric %}<dt>Fabric</dt><dd>{{ item.get_fabric_display }}</dd>{% endif %}
