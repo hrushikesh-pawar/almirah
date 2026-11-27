@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Your digital wardrobe{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Your wardrobe, in your pocket.</h1>
+  <p>Photograph your clothes once. Log what you wear in under a minute a day. See what you actually wear — and what you never do.</p>
+  {% if user.is_authenticated %}
+    <a class="btn btn-primary" href="{% url 'login' %}">Open my wardrobe</a>
+  {% else %}
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-primary" href="{% url 'login' %}">Log in</a>
+    </div>
+  {% endif %}
+</section>
+<section class="features">
+  <div class="card"><h2>Your closet</h2><p class="muted">Every shirt, kurta and pair of shoes with a photo, colour, fabric and fit notes.</p></div>
+  <div class="card"><h2>Daily log</h2><p class="muted">Tap what you wore, pick the occasion and weather, rate how it felt. Done.</p></div>
+  <div class="card"><h2>Private by design</h2><p class="muted">Only you can see your wardrobe. Photo location data is stripped on upload.</p></div>
+</section>
+{% endblock %}
