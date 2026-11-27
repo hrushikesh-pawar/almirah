@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Closet{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{% if show_retired %}Retired items{% else %}Closet{% endif %}</h1>
+  <a class="btn btn-primary" href="{% url 'wardrobe:item_create' %}">+ Add item</a>
+</div>
+
+<nav class="filters" aria-label="Filter by category">
+  <a href="?{% if show_retired %}show=retired{% endif %}" {% if not active_category %}aria-current="true"{% endif %}>All</a>
+  {% for value, label in categories %}
+    <a href="?category={{ value }}{% if show_retired %}&show=retired{% endif %}" {% if active_category == value %}aria-current="true"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+
+{% if items %}
+  <div class="tiles">
+    {% for item in items %}
+      <a class="tile{% if item.retired %} retired{% endif %}" href="{{ item.get_absolute_url }}">
+        {% include "wardrobe/_item_tile.html" %}
+        <div class="tile-body">
+          <div class="tile-name">{{ item.name }}</div>
+          <div class="tile-meta">{{ item.get_category_display }} · {{ item.get_formality_display }}</div>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card empty-state">
+    {% if show_retired %}
+      <p>No retired items.</p>
+    {% elif active_category %}
+      <p>Nothing in this category yet.</p>
+      <a class="btn btn-primary" href="{% url 'wardrobe:item_create' %}">Add one</a>
+    {% else %}
+      <h2>Your closet is empty</h2>
+      <p>Start with the 10 things you wear most. A photo is optional — you can add it later.</p>
+      <a class="btn btn-primary" href="{% url 'wardrobe:item_create' %}">Add your first item</a>
+    {% endif %}
+  </div>
+{% endif %}
+
+<p class="small" style="margin-top:1.5rem">
+  {% if show_retired %}<a href="{% url 'wardrobe:closet' %}">← Back to closet</a>
+  {% else %}<a href="?show=retired">View retired items</a>{% endif %}
+</p>
+{% endblock %}

@@ -11,7 +11,11 @@
   <header class="site-header">
     <div class="inner">
       <a class="brand" href="{% url 'home' %}">Alm<span>i</span>rah</a>
-      {% block top_nav %}{% endblock %}
+      {% if user.is_authenticated %}
+        <nav class="top-nav" aria-label="Main">
+          <a href="{% url 'wardrobe:closet' %}" {% if nav == "closet" %}aria-current="page"{% endif %}>Closet</a>
+        </nav>
+      {% endif %}
       {% if user.is_authenticated %}
         <form method="post" action="{% url 'logout' %}">
           {% csrf_token %}
@@ -32,7 +36,14 @@
     {% block content %}{% endblock %}
   </main>
 
-  {% block bottom_nav %}{% endblock %}
+  {% if user.is_authenticated %}
+    <nav class="bottom-nav" aria-label="Main">
+      <a href="{% url 'wardrobe:closet' %}" {% if nav == "closet" %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M9.5 12h.01M14.5 12h.01"/></svg>
+        Closet
+      </a>
+    </nav>
+  {% endif %}
   <script src="{% static 'js/app.js' %}" defer></script>
 </body>
 </html>

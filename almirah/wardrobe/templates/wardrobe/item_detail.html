@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'wardrobe:closet' %}">← Closet</a></p>
+<div class="detail">
+  <div class="detail-photo">{% include "wardrobe/_item_tile.html" %}</div>
+  <div class="stack">
+    <div>
+      <h1>{{ item.name }}</h1>
+      <div class="badges">
+        <span class="badge">{{ item.get_category_display }}</span>
+        <span class="badge">{{ item.get_formality_display }}</span>
+        {% if item.retired %}<span class="badge">Retired</span>{% endif %}
+      </div>
+    </div>
+    {% block wear_stats %}{% endblock %}
+    <dl class="facts card">
+      <dt>Colour</dt><dd>{{ item.get_colour_display }} · {{ item.get_pattern_display }}</dd>
+      {% if item.fabric %}<dt>Fabric</dt><dd>{{ item.get_fabric_display }}</dd>{% endif %}
+      <dt>Seasons</dt><dd>{{ item.seasons|join:", "|default:"—" }}</dd>
+      {% if item.brand %}<dt>Brand</dt><dd>{{ item.brand }}</dd>{% endif %}
+      {% if item.price is not None %}<dt>Price</dt><dd>₹{{ item.price|floatformat:"0g" }}</dd>{% endif %}
+      {% if item.purchase_date %}<dt>Bought</dt><dd>{{ item.purchase_date|date:"j M Y" }}</dd>{% endif %}
+      {% if item.size %}<dt>Size</dt><dd>{{ item.size }}</dd>{% endif %}
+      {% if item.fit_notes %}<dt>Fit</dt><dd>{{ item.fit_notes|linebreaksbr }}</dd>{% endif %}
+    </dl>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="{% url 'wardrobe:item_edit' item.pk %}">Edit</a>
+      <form method="post" action="{% url 'wardrobe:item_retire' item.pk %}">
+        {% csrf_token %}
+        <button class="btn" type="submit">{% if item.retired %}Bring back{% else %}Retire{% endif %}</button>
+      </form>
+      <a class="btn btn-danger" href="{% url 'wardrobe:item_delete' item.pk %}">Delete</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

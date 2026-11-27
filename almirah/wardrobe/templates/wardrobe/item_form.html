@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{% if is_new %}Add item{% else %}Edit {{ item.name }}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{% if is_new %}Add an item{% else %}Edit item{% endif %}</h1>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="form card" novalidate>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+
+  <div class="field">
+    <label for="{{ form.photo.id_for_label }}">Photo <span class="muted small">(optional)</span></label>
+    {% if item.photo %}<img class="photo-preview" src="{{ item.photo.url }}" alt="Current photo of {{ item.name }}" data-photo-preview>{% else %}<img class="photo-preview" alt="" data-photo-preview hidden>{% endif %}
+    {{ form.photo }}
+    <div class="help">Lay it flat or hang it against a plain wall. Location data is removed.</div>
+    {{ form.photo.errors }}
+  </div>
+
+  <div class="form-grid">
+    {% include "_field.html" with field=form.name %}
+    {% include "_field.html" with field=form.category %}
+    {% include "_field.html" with field=form.colour %}
+    {% include "_field.html" with field=form.pattern %}
+    {% include "_field.html" with field=form.formality %}
+    {% include "_field.html" with field=form.fabric %}
+  </div>
+
+  <fieldset class="field">
+    <legend>Good for</legend>
+    <div class="checks">
+      <label>{{ form.suits_summer }} Summer</label>
+      <label>{{ form.suits_monsoon }} Monsoon</label>
+      <label>{{ form.suits_winter }} Winter</label>
+    </div>
+  </fieldset>
+
+  <details {% if form.brand.value or form.price.value or form.size.value or form.fit_notes.value or form.errors %}open{% endif %}>
+    <summary style="cursor:pointer;font-weight:600">Brand, price, size &amp; fit</summary>
+    <div class="form-grid" style="margin-top:1rem">
+      {% include "_field.html" with field=form.brand %}
+      {% include "_field.html" with field=form.price %}
+      {% include "_field.html" with field=form.purchase_date %}
+      {% include "_field.html" with field=form.size %}
+      {% include "_field.html" with field=form.fit_notes %}
+    </div>
+  </details>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" type="submit">Save</button>
+    {% if is_new %}<button class="btn" type="submit" name="add_another">Save &amp; add another</button>{% endif %}
+    <a class="btn" href="{% if item %}{{ item.get_absolute_url }}{% else %}{% url 'wardrobe:closet' %}{% endif %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
