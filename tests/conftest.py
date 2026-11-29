@@ -36,7 +36,7 @@ def auth_client(client, user):
 @pytest.fixture
 def make_item():
     def _make(owner, **fields):
-        defaults = {"name": "Navy linen shirt", "category": "top", "colour": "navy"}
+        defaults = {"name": "Navy linen shirt", "garment_type": "shirt", "colour": "navy"}
         return Item.objects.create(owner=owner, **{**defaults, **fields})
 
     return _make

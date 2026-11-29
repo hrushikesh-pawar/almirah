@@ -8,8 +8,11 @@
     <div>
       <h1>{{ item.name }}</h1>
       <div class="badges">
-        <span class="badge">{{ item.get_category_display }}</span>
+        <span class="badge">{{ item.get_garment_type_display }}</span>
+        <span class="badge">{{ item.get_tradition_display }}</span>
         <span class="badge">{{ item.get_formality_display }}</span>
+        {% if item.fit_status != "good" %}<span class="badge">{{ item.get_fit_status_display }}</span>{% endif %}
+        {% if item.condition == "repair" %}<span class="badge">Needs repair</span>{% endif %}
         {% if item.retired %}<span class="badge">Retired</span>{% endif %}
       </div>
     </div>
@@ -18,8 +21,11 @@
       <div class="card stat"><strong>{% if last_worn %}{{ last_worn|date:"j M" }}{% else %}—{% endif %}</strong><span class="small muted">last worn</span></div>
     </div>
     <dl class="facts card">
-      <dt>Colour</dt><dd>{{ item.get_colour_display }} · {{ item.get_pattern_display }}</dd>
-      {% if item.fabric %}<dt>Fabric</dt><dd>{{ item.get_fabric_display }}</dd>{% endif %}
+      <dt>Colour</dt><dd>{{ item.get_colour_display }}{% if item.secondary_colour %} + {{ item.get_secondary_colour_display }}{% endif %} · {{ item.get_pattern_display }}</dd>
+      <dt>Fabric</dt><dd>{{ item.get_fabric_display }}</dd>
+      <dt>Fit</dt><dd>{{ item.get_fit_status_display }}</dd>
+      <dt>Condition</dt><dd>{{ item.get_condition_display }}</dd>
+      <dt>Care</dt><dd>{{ item.get_care_display }}</dd>
       <dt>Seasons</dt><dd>{{ item.seasons|join:", "|default:"—" }}</dd>
       {% if item.brand %}<dt>Brand</dt><dd>{{ item.brand }}</dd>{% endif %}
       {% if item.price is not None %}<dt>Price</dt><dd>₹{{ item.price|floatformat:"0g" }}</dd>{% endif %}

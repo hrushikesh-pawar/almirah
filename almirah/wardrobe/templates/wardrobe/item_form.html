@@ -19,8 +19,9 @@
 
   <div class="form-grid">
     {% include "_field.html" with field=form.name %}
-    {% include "_field.html" with field=form.category %}
+    {% include "_field.html" with field=form.garment_type %}
     {% include "_field.html" with field=form.colour %}
+    {% include "_field.html" with field=form.secondary_colour %}
     {% include "_field.html" with field=form.pattern %}
     {% include "_field.html" with field=form.formality %}
     {% include "_field.html" with field=form.fabric %}
@@ -35,14 +36,23 @@
     </div>
   </fieldset>
 
-  <details {% if form.brand.value or form.price.value or form.size.value or form.fit_notes.value or form.errors %}open{% endif %}>
-    <summary style="cursor:pointer;font-weight:600">Brand, price, size &amp; fit</summary>
+  <details {% if form.fit_notes.value or form.size.value or form.fit_status.errors or form.condition.errors %}open{% endif %}>
+    <summary style="cursor:pointer;font-weight:600">Fit, condition &amp; care</summary>
+    <div class="form-grid" style="margin-top:1rem">
+      {% include "_field.html" with field=form.fit_status %}
+      {% include "_field.html" with field=form.condition %}
+      {% include "_field.html" with field=form.care %}
+      {% include "_field.html" with field=form.size %}
+      {% include "_field.html" with field=form.fit_notes %}
+    </div>
+  </details>
+
+  <details {% if form.brand.value or form.price.value or form.price.errors %}open{% endif %}>
+    <summary style="cursor:pointer;font-weight:600">Brand &amp; price</summary>
     <div class="form-grid" style="margin-top:1rem">
       {% include "_field.html" with field=form.brand %}
       {% include "_field.html" with field=form.price %}
       {% include "_field.html" with field=form.purchase_date %}
-      {% include "_field.html" with field=form.size %}
-      {% include "_field.html" with field=form.fit_notes %}
     </div>
   </details>
 

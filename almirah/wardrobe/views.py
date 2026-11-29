@@ -25,7 +25,7 @@ from .services import logging_streak
 def closet(request):
     items = Item.objects.for_user(request.user)
     show_retired = request.GET.get("show") == "retired"
-    items = items.filter(retired=show_retired)
+    items = items.filter(retired=show_retired).in_outfit_order()
 
     category = request.GET.get("category", "")
     if category in Category.values:

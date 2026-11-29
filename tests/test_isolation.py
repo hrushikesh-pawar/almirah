@@ -28,7 +28,7 @@ def test_cannot_change_other_users_item(auth_client, other_user, make_item, suff
     theirs = make_item(other_user, name="Original")
     response = auth_client.post(
         f"/closet/{theirs.pk}/{suffix}",
-        {"name": "Hacked", "category": "top", "colour": "red", "formality": "casual"},
+        {"name": "Hacked", "garment_type": "shirt", "colour": "red", "formality": "casual"},
     )
     assert response.status_code == 404
     theirs.refresh_from_db()

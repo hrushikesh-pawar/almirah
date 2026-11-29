@@ -24,5 +24,5 @@ def test_seed_demo_creates_data(settings, db):
     settings.DEBUG = True
     call_command("seed_demo")
     call_command("seed_demo")  # running twice resets instead of duplicating
-    assert Item.objects.count() == 16
+    assert Item.objects.count() == 17
     assert OutfitLog.objects.count() == 12

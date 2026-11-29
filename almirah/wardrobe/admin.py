@@ -5,8 +5,8 @@ from .models import Item, OutfitLog
 
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
-    list_display = ("name", "owner", "category", "colour", "formality", "retired")
-    list_filter = ("category", "formality", "retired")
+    list_display = ("name", "owner", "garment_type", "colour", "formality", "fit_status", "retired")
+    list_filter = ("category", "formality", "fit_status", "condition", "care", "retired")
     search_fields = ("name", "brand", "owner__username")
 
 

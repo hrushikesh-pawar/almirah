@@ -20,7 +20,7 @@
         {% include "wardrobe/_item_tile.html" %}
         <div class="tile-body">
           <div class="tile-name">{{ item.name }}</div>
-          <div class="tile-meta">{{ item.get_category_display }} · {{ item.get_formality_display }}</div>
+          <div class="tile-meta">{{ item.get_garment_type_display }} · {{ item.get_formality_display }}</div>
         </div>
       </a>
     {% endfor %}

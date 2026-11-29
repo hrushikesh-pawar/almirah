@@ -18,7 +18,7 @@ def log_data(*items, **extra):
 
 
 def test_log_outfit(auth_client, user, make_item):
-    shirt, jeans = make_item(user), make_item(user, name="Blue jeans", category="bottom")
+    shirt, jeans = make_item(user), make_item(user, name="Blue jeans", garment_type="jeans")
     response = auth_client.post(
         "/log/new/", log_data(shirt, jeans, weather="humid", rating="4", notes="Comfy")
     )

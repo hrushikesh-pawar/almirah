@@ -9,7 +9,7 @@ See [brief.md](brief.md).
 - Language / libraries: Python 3.13, Django 5.2 LTS, Pillow, python-dotenv; pytest, pytest-django, ruff.
 - Tools: VS Code, Git, venv; GitHub Actions CI. Hosting chosen at Stage 5.
 - Machine limits: Windows, 8 GB RAM, Microsoft Store apps only — no Node.js.
-- Repo link: _not created yet_ (public, named `almirah`).
+- Repo link: https://github.com/hrushikesh-pawar/almirah
 
 ## Stage
 3 — Build (v0.0.1 alpha on branch `feat/alpha`, awaiting PR review).
@@ -23,8 +23,8 @@ See [brief.md](brief.md).
 | Dependencies pinned | ✅ | requirements.txt / requirements-dev.txt |
 | Code in a package, config outside code | ✅ | `almirah/` package; env vars for secrets |
 | Conventional Commit messages | ✅ | |
-| Branch + PR workflow | ⏳ | Branch ready; PR opens once the GitHub repo exists |
-| Tests for core logic | ✅ | 50 tests: photos, isolation, logs, streak |
+| Branch + PR workflow | ⏳ | Branch pushed to GitHub; PR to be opened |
+| Tests for core logic | ✅ | 64 tests: photos, isolation, logs, streak, garments, migration |
 | Ruff clean | ✅ | lint + format |
 | CI (lint + tests) green | ⏳ | Workflow written; first run on push |
 | Licence | ✅ | MIT |
@@ -38,6 +38,8 @@ See [brief.md](brief.md).
 | 2026-11-27 | Re-encode photos to 1000px WebP | Storage, speed, strips GPS metadata | Store originals, client-side resize |
 | 2026-11-27 | Multi-user from day one | Django auth costs ~1 hour; retrofitting costs a migration of every table | Single-user alpha |
 | 2026-11-27 | Core scope, staged releases | Start the 30-day logging clock early | All features in v0.1; tiny single-user v0.1 |
+| 2026-11-30 | Garment type drives role and tradition; formality one scale; fit, condition, care added | Stylist review: outfit rules and audits need them (ADR 0004) | Separate role + type fields; tradition as user field |
+| 2026-11-30 | CLAUDE.md in repo | Every Claude session starts with the project rules | Rely on each session reading docs/ |
 
 ## Milestones
 | Version | Scope | Due | Status |

@@ -8,15 +8,18 @@ pytestmark = pytest.mark.django_db
 
 FORM = {
     "name": "White kurta",
-    "category": "top",
+    "garment_type": "kurta",
     "colour": "white",
     "pattern": "solid",
-    "formality": "ethnic",
+    "formality": "occasion",
     "fabric": "cotton",
     "suits_summer": "on",
     "brand": "Fabindia",
     "price": "1499",
     "size": "40",
+    "fit_status": "good",
+    "condition": "new",
+    "care": "machine",
 }
 
 
@@ -81,8 +84,8 @@ def test_retire_hides_item_from_closet(auth_client, user, make_item):
 
 
 def test_category_filter(auth_client, user, make_item):
-    make_item(user, name="Blue jeans", category="bottom")
-    make_item(user, name="Black tee", category="top")
+    make_item(user, name="Blue jeans", garment_type="jeans")
+    make_item(user, name="Black tee", garment_type="tshirt")
     page = auth_client.get("/closet/?category=bottom").content.decode()
     assert "Blue jeans" in page
     assert "Black tee" not in page

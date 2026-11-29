@@ -19,23 +19,51 @@ DEMO_USERNAME = "demo"
 DEMO_PASSWORD = "demo-wardrobe-2026"  # dev-only account on a local SQLite database
 
 CLOSET = [
-    # name, category, colour, pattern, formality, fabric, price
-    ("White Oxford shirt", "top", "white", "solid", "smart", "cotton", 1499),
-    ("Navy linen shirt", "top", "navy", "solid", "smart", "linen", 1899),
-    ("Olive polo", "top", "olive", "solid", "casual", "cotton", 899),
-    ("Black crew tee", "top", "black", "solid", "casual", "cotton", 499),
-    ("Grey checked shirt", "top", "grey", "checked", "casual", "cotton", 1199),
-    ("Cream cotton kurta", "set", "cream", "textured", "ethnic", "cotton", 2299),
-    ("Maroon festive kurta", "set", "maroon", "textured", "ethnic", "silk", 3499),
-    ("Dark blue jeans", "bottom", "navy", "solid", "casual", "denim", 2199),
-    ("Beige chinos", "bottom", "beige", "solid", "smart", "cotton", 1799),
-    ("Grey trackpants", "bottom", "grey", "solid", "sports", "polyester", 799),
-    ("Navy blazer", "layer", "navy", "solid", "formal", "wool", 5999),
-    ("Black hoodie", "layer", "black", "solid", "casual", "blend", 1299),
-    ("White sneakers", "footwear", "white", "solid", "casual", "leather", 2999),
-    ("Brown loafers", "footwear", "brown", "solid", "smart", "leather", 3299),
-    ("Kolhapuri chappals", "footwear", "brown", "textured", "ethnic", "leather", 999),
-    ("Steel watch", "accessory", "grey", "solid", "smart", "other", 2499),
+    # name, garment type, colour, pattern, formality, fabric, price, extra fields
+    ("White Oxford shirt", "shirt", "white", "solid", "smart", "cotton", 1499, {}),
+    ("Navy linen shirt", "shirt", "navy", "solid", "smart", "linen", 1899, {}),
+    ("Olive polo", "polo", "olive", "solid", "casual", "cotton", 899, {}),
+    ("Black crew tee", "tshirt", "black", "solid", "casual", "cotton", 499, {}),
+    (
+        "Grey checked shirt",
+        "shirt",
+        "grey",
+        "checked",
+        "casual",
+        "cotton",
+        1199,
+        {"secondary_colour": "navy"},
+    ),
+    ("Cream cotton kurta", "kurta", "cream", "textured", "casual", "cotton", 1299, {}),
+    (
+        "Maroon festive kurta",
+        "kurta",
+        "maroon",
+        "textured",
+        "occasion",
+        "silk",
+        3499,
+        {"care": "dry_clean", "secondary_colour": "yellow"},
+    ),
+    ("White kurta pyjama", "pyjama", "white", "solid", "casual", "cotton", 699, {}),
+    ("Dark blue jeans", "jeans", "navy", "solid", "casual", "denim", 2199, {}),
+    (
+        "Beige chinos",
+        "chinos",
+        "beige",
+        "solid",
+        "smart",
+        "cotton",
+        1799,
+        {"fit_status": "alterable", "fit_notes": "Hem 2 cm too long"},
+    ),
+    ("Grey trackpants", "trackpants", "grey", "solid", "sports", "polyester", 799, {}),
+    ("Navy blazer", "blazer", "navy", "solid", "formal", "wool", 5999, {"care": "dry_clean"}),
+    ("Black hoodie", "hoodie", "black", "solid", "casual", "blend", 1299, {}),
+    ("White sneakers", "sneakers", "white", "solid", "casual", "leather", 2999, {}),
+    ("Brown loafers", "loafers", "brown", "solid", "smart", "leather", 3299, {}),
+    ("Kolhapuri chappals", "kolhapuri", "brown", "textured", "casual", "leather", 999, {}),
+    ("Steel watch", "watch", "grey", "solid", "smart", "other", 2499, {}),
 ]
 
 OUTFITS = [
@@ -45,7 +73,7 @@ OUTFITS = [
     (["Grey checked shirt", "Beige chinos", "White sneakers"], "college", "rainy", 3),
     (["Black crew tee", "Grey trackpants", "White sneakers"], "gym", "hot", None),
     (["White Oxford shirt", "Beige chinos", "Navy blazer", "Brown loafers"], "interview", "", 5),
-    (["Cream cotton kurta", "Kolhapuri chappals"], "festival", "pleasant", 5),
+    (["Cream cotton kurta", "White kurta pyjama", "Kolhapuri chappals"], "festival", "pleasant", 5),
 ]
 
 
@@ -62,11 +90,11 @@ class Command(BaseCommand):
         user = User.objects.create_user(DEMO_USERNAME, "demo@example.com", DEMO_PASSWORD)
 
         items = {}
-        for name, category, colour, pattern, formality, fabric, price in CLOSET:
+        for name, garment, colour, pattern, formality, fabric, price, extra in CLOSET:
             items[name] = Item.objects.create(
                 owner=user,
                 name=name,
-                category=category,
+                garment_type=garment,
                 colour=colour,
                 pattern=pattern,
                 formality=formality,
@@ -74,6 +102,7 @@ class Command(BaseCommand):
                 price=price,
                 suits_winter=fabric not in {"linen"},
                 suits_summer=fabric not in {"wool"},
+                **extra,
             )
 
         rng = random.Random(42)  # same demo data every run

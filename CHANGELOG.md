@@ -7,8 +7,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 ### Added
 - Sign-up, log in and log out; email unique and case-insensitive.
-- Closet: clothing items with category, colour, pattern, formality, fabric, seasons, brand,
-  price, purchase date, size and fit notes; retire items without losing history.
+- Closet: clothing items with garment type (39 Indian and Western types), colour and second
+  colour, pattern, formality, fabric, seasons, fit status, condition, care, brand, price,
+  purchase date, size and fit notes; retire items without losing history.
+- Role (top, bottom, layer, footwear, accessory) and tradition (Indian, Western) derived from the
+  garment type; closet listed head to toe.
 - Photos re-encoded to 1000 px WebP on upload, stripping EXIF/GPS metadata.
 - Daily outfit log: tap-to-pick items, occasion, weather, 1–5 rating and notes;
   several outfits per day; edit and delete.
