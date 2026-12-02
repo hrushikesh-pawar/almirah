@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Today{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="muted small" style="margin:0">{{ today|date:"l, j F" }}</p>
+    <h1>Today</h1>
+  </div>
+  {% if streak %}<div class="badge" style="font-size:.95rem">🔥 {{ streak }}-day streak</div>{% endif %}
+</div>
+
+{% if item_count == 0 %}
+  <div class="card empty-state">
+    <h2>Add your clothes first</h2>
+    <p>Logging takes seconds once your closet has a few items. Start with what you wear most.</p>
+    <a class="btn btn-primary" href="{% url 'wardrobe:item_create' %}">Add your first item</a>
+  </div>
+{% else %}
+  <section class="stack">
+    {% for log in todays_logs %}
+      {% include "wardrobe/_log_card.html" %}
+    {% empty %}
+      <div class="card empty-state">
+        <h2>What are you wearing today?</h2>
+        <p>Tap the items, pick the occasion, done.</p>
+        <a class="btn btn-primary" href="{% url 'wardrobe:log_create' %}">Log today's outfit</a>
+      </div>
+    {% endfor %}
+    {% if todays_logs %}
+      <a class="btn" href="{% url 'wardrobe:log_create' %}">+ Log another outfit today</a>
+    {% endif %}
+  </section>
+
+  {% if recent_logs %}
+    <section style="margin-top:2rem">
+      <h2>This week</h2>
+      <div class="log-list">
+        {% for log in recent_logs %}{% include "wardrobe/_log_card.html" %}{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endif %}
+{% endblock %}

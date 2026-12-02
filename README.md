@@ -21,9 +21,11 @@ py -3.13 -m venv .venv
 pip install -r requirements.txt -r requirements-dev.txt
 copy .env.example .env   # then set DJANGO_SECRET_KEY
 python manage.py migrate
+python manage.py seed_demo   # optional: demo account with sample clothes and logs
 python manage.py runserver
 ```
-Open http://127.0.0.1:8000 and sign up.
+Open http://127.0.0.1:8000 and sign up, or log in as `demo` (the password is in
+`almirah/wardrobe/management/commands/seed_demo.py`, local use only).
 
 ## Tests
 ```powershell

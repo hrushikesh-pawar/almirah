@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>History</h1>
+  <a class="btn" href="{% url 'wardrobe:log_create' %}">+ Log outfit</a>
+</div>
+{% if page.object_list %}
+  <div class="log-list">
+    {% for log in page.object_list %}{% include "wardrobe/_log_card.html" %}{% endfor %}
+  </div>
+  {% if page.has_other_pages %}
+    <nav class="btn-row" style="justify-content:center;margin-top:1.5rem" aria-label="Pages">
+      {% if page.has_previous %}<a class="btn" href="?page={{ page.previous_page_number }}">Newer</a>{% endif %}
+      <span class="small muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a class="btn" href="?page={{ page.next_page_number }}">Older</a>{% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="card empty-state">
+    <p>No outfits logged yet.</p>
+    <a class="btn btn-primary" href="{% url 'wardrobe:log_create' %}">Log your first outfit</a>
+  </div>
+{% endif %}
+{% endblock %}
